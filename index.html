@@ -94,8 +94,8 @@
                 <input type="range" id="densitySlider" min="0" max="100" value="100" oninput="densityVal.textContent=this.value">
             </div>
             <div class="slider">
-                <label>Model influence <b id="modelVal">0.30</b></label>
-                <input type="range" id="modelSlider" min="0" max="1" step="0.05" value="0.3" oninput="modelVal.textContent=Number(this.value).toFixed(2)">
+                <label>Model influence <b id="modelVal">0.50</b></label>
+                <input type="range" id="modelSlider" min="0" max="1" step="0.05" value="0.5" oninput="modelVal.textContent=Number(this.value).toFixed(2)">
             </div>
             <div class="slider">
                 <label>Echo / Delay <b id="echoVal">30</b></label>
@@ -135,7 +135,6 @@
             </div>
             <div class="btn-group">
                 <span class="lbl">opt</span>
-                <button type="button" class="opt-btn" data-opt="adam" onclick="setOpt('adam',this)">Adam</button>
                 <button type="button" class="opt-btn active" data-opt="sgd" onclick="setOpt('sgd',this)">SGD</button>
                 <span class="lbl">lr</span>
                 <button type="button" class="lr-btn" data-lr="0.3" onclick="setLR(0.3,this)">Med</button>

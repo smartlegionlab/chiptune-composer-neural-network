@@ -1,5 +1,4 @@
 # chiptune-composer-neural-network
-
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/smartlegionlab/chiptune-composer-neural-network)](https://github.com/smartlegionlab/chiptune-composer-neural-network/releases)
 ![GitHub top language](https://img.shields.io/github/languages/top/smartlegionlab/chiptune-composer-neural-network)
 [![GitHub](https://img.shields.io/github/license/smartlegionlab/chiptune-composer-neural-network)](https://github.com/smartlegionlab/chiptune-composer-neural-network/blob/master/LICENSE)
@@ -32,6 +31,8 @@ Try the live composer: **[Chiptune Composer Neural Network](https://smartlegionl
 
 This standalone application implements the full training pipeline by hand - forward pass, error backpropagation, weight updates with gradient descent - and then composes a **structured song**: intro, verses, choruses, a calm bridge and a big finale. The main MLP (53 -> 48 -> 12) predicts the next pitch class and the groove for bass + drums. A second dedicated harmony net learns chord transitions from classic minor progressions: Am-F-C-G, Am-Dm-Em-Am, Am-G-F-E (Andalusian), Am-C-G-F and more.
 
+The **model influence** slider lets you blend how strongly the trained network (vs. the built-in theory model) shapes the melody - raise it to make the learning clearly audible.
+
 Each new track starts with a randomly chosen key, tempo and arrangement, and every 4-bar phrase resolves through the dominant (V7 - i) so the song always lands on proper cadences.
 
 Every track the composer plays is auto-saved to a **Track Playlist** (max 3, the 4th replaces the 1st): you can play/pause it, stop it, download it as .wav or delete it. Your own REC recordings stay separate.
@@ -53,6 +54,7 @@ Every track the composer plays is auto-saved to a **Track Playlist** (max 3, the
 - Track Playlist: every composed track is auto-saved (max 3, oldest dropped); Play / Pause / Resume, Stop, Download or Delete. The composer and the playlist mute each other automatically.
 - Volume is fully under your control: only the **Master Volume** slider and **Mute All** change loudness, there is no automatic fade.
 - Model persistence: export/import the trained composer (including your examples) as JSON.
+- Mobile-friendly performance: capped pixel density, lighter network rendering on small screens, model trained on demand (no blocking startup training).
 - Responsive layout: 3-column panels on desktop/landscape, single column in portrait.
 - Built-in Help and About dialogs.
 
@@ -78,7 +80,7 @@ then open [http://localhost:8000](http://localhost:8000). Any static server work
 4. Note Pad: press **Rec**, click notes to play a beautiful melody, **Save Ex** adds it to the training set, **Learn Ex** teaches the network your style.
 5. Record your track: **REC** - **Stop** - **Download** (.wav); **Reset** clears. REC recordings stay separate from the Track Playlist.
 6. Adjust **Master Volume**, **Mute All / Unmute All** and each channel's own Mute (echo is shared by Lead, Arp and Lead2).
-7. Choose **Key**, **Tempo**, **Temperature**, **Lead Density**, **Model influence**, **Echo**.
+7. Choose **Key**, **Tempo**, **Temperature**, **Lead Density**, **Model influence** (raise it to hear the network's learning), **Echo**.
 8. **Copy Stats** / **Export / Import** saves and loads the trained composer as JSON.
 
 ---
@@ -89,7 +91,7 @@ then open [http://localhost:8000](http://localhost:8000). Any static server work
 - Harmony MLP: 53 inputs -> 16 sigmoid hidden neurons -> 7 chord-function outputs, trained with label smoothing.
 - Loss: cross-entropy with softmax for all heads, mini-batch SGD (momentum 0.9), weight decay, gradient and weight clipping.
 - Features: last and previous note, chord root, chord tones, phrase position, scale mode and section context, all relative to the key so the model transposes.
-- Melody: generated from the network distribution blended with the chord/scale theory model and temperature-sampled, always staying in key.
+- Melody: generated from the network distribution blended with the chord/scale theory model and temperature-sampled, always staying in key. The model influence is capped at 0.7 so training is clearly audible while the result stays musical.
 
 An educational demo of live music generation - every note is synthesized in the browser and the piece stays in key, follows a chord progression and resolves with proper cadences.
 
@@ -97,7 +99,7 @@ An educational demo of live music generation - every note is synthesized in the 
 
 ## Ecosystem
 
-This project is part of the **Smart Legion Lab** from-scratch neural-network ecosystem - a collection of eight independent demos in pure JavaScript, each with live visualization, model export/import, a responsive 3-column layout and built-in Help/About dialogs. Every app lives in its own standalone repository; the collection page is [from-scratch-neural-networks](https://github.com/smartlegionlab/from-scratch-neural-networks) with the full index at [interactive.html](https://smartlegionlab.github.io/interactive.html).
+This project is part of the **Smart Legion Lab** from-scratch neural-network ecosystem - a collection of demos in pure JavaScript, each with live visualization, model export/import, a responsive 3-column layout and built-in Help/About dialogs. Every app lives in its own standalone repository; the collection page is [from-scratch-neural-networks](https://github.com/smartlegionlab/from-scratch-neural-networks) with the full index at [interactive.html](https://smartlegionlab.github.io/interactive.html).
 
 | # | Project                       | Network          | Learns                       | Repository                                                                                                       | Live demo                                                                                         |
 |---|-------------------------------|------------------|------------------------------|------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
