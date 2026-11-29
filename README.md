@@ -13,7 +13,7 @@
 ![Model Export](https://img.shields.io/badge/model-export%20%2F%20import-00c853)
 ![Demo Audio](https://img.shields.io/badge/demo-audio-9cf)
 
-An interactive **8-bit chiptune composer** driven by a from-scratch MLP plus a trainable harmony net, written **in pure JavaScript**. No frameworks, no libraries, no audio samples. Every note is synthesized live in the browser with the Web Audio API. Current version: **1.0.5**.
+An interactive **8-bit chiptune composer** driven by a from-scratch MLP plus a trainable harmony net, written **in pure JavaScript**. No frameworks, no libraries, no audio samples. Every note is synthesized live in the browser with the Web Audio API. Current version: **1.0.6**.
 
 ---
 
